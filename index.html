@@ -1,64 +1,91 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مستشفى الديرة</title>
+<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مستشفى الإعدام | الكويت</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#93d697;color:#173655;font:bold 17px Tahoma,"Noto Sans Arabic",sans-serif}canvas{position:absolute;width:100%;height:100%;inset:0}button,header,footer,#hint,dialog{border:3px solid #193b56;border-radius:18px;box-shadow:0 4px #193b56}button{background:white;color:inherit;font:inherit;cursor:pointer;padding:6px 15px;touch-action:manipulation}button:hover{filter:brightness(1.06)}button:active{transform:translateY(3px);box-shadow:none}header,footer,#hint{position:absolute;background:#fffcf0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 16px;white-space:nowrap}header{top:14px;width:min(96%,920px);justify-content:space-between}strong{font-size:22px}i{font-style:normal;background:#11af9e;color:white;padding:0 8px;border-radius:10px}#money{color:#16754e}#hint{top:104px;background:#193b56;color:white;box-shadow:none;font-size:15px;padding:6px 18px}footer{bottom:18px}#action,#go{background:#ffd450}#map{background:#b5f1e6}dialog{color:inherit;text-align:center;background:ivory;width:min(92%,400px)}dialog::backdrop{background:#112b4e88}dialog button{margin:6px}button:disabled{opacity:.45;cursor:default}small{display:block;color:#486583}progress{display:block;width:120px;height:10px;accent-color:#0ca38b}h2{margin:8px}#action{min-width:170px}
-@media(max-width:720px){header,footer{gap:6px;padding:7px;font-size:13px}strong{font-size:15px}button{padding:6px 9px}header{flex-wrap:wrap;top:7px}#hint{font-size:13px;top:98px}footer{width:96%;justify-content:space-around;flex-wrap:wrap}#action{min-width:140px}progress{width:80px}}
-@media(max-height:550px){header{top:2px;font-size:12px;padding:2px}#hint{top:54px;font-size:12px;padding:1px 9px}footer{bottom:6px;padding:2px;font-size:12px}strong{font-size:14px}}
+*{box-sizing:border-box}body{margin:0;background:#8edce8;color:#fff;font:bold 16px Tahoma,"Noto Sans Arabic",sans-serif;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}button{font:inherit;color:inherit;border:0;cursor:pointer;padding:7px 15px;border-radius:14px;background:#21536a;box-shadow:inset 0 -3px #0002;transition:filter .2s}button:hover{filter:brightness(1.16)}button:active{transform:translateY(2px)}button:disabled{opacity:.6;cursor:default}
+header,footer,#hint,dialog{background:#0c3045;border:2px solid #ffffffba;box-shadow:0 5px 0 #072d4440,0 10px 28px #05394726;border-radius:22px}
+header,footer,#hint{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:9px 14px;white-space:nowrap}
+header{top:12px;justify-content:space-between;width:min(96%,1050px)}
+strong{font-size:21px;display:flex;align-items:center;gap:9px}svg{width:42px;height:42px}
+#money{color:#ffda75}#money:before{content:'◆';color:#ffc149;margin-left:6px}
+#hint{top:96px;color:#0c3045;background:#fffaf0;padding:5px 17px;font-size:14px;gap:9px}#hint:before{content:'';width:9px;height:9px;background:#00b69e;border-radius:50%}
+footer{bottom:16px}#action,#go{background:linear-gradient(#ffdc70,#ffb531);color:#342515;min-width:172px}#map{color:#7ff9db}#boost{background:#008976}#clock{color:#a7edff;font-variant-numeric:tabular-nums}dialog{color:white;text-align:center;width:min(94%,440px);padding:22px}dialog::backdrop{background:#072538aa;backdrop-filter:blur(4px)}dialog button{margin:5px}small{display:block;color:#a4ede3}progress{display:block;width:110px;height:9px;accent-color:#0ee1ae}h2{margin:4px;color:#ffda75}p{margin:10px 0}#stars{font-size:32px;color:gold}
+@media(max-width:880px){header,footer{gap:6px;padding:6px;font-size:13px}strong{font-size:16px}svg{width:30px;height:30px}button{padding:6px 9px}header{flex-wrap:wrap;top:6px}#hint{font-size:12px}footer{width:96%;justify-content:space-around;flex-wrap:wrap}#action{min-width:125px}progress{width:76px}}
+@media(max-width:560px){#goal{order:1}header{padding-inline:12px}footer{bottom:8px}#action{order:-1;width:55%}#queue{order:-2}#boost{width:45%}}
+@media(max-height:510px){header,footer{font-size:12px;top:3px;padding:3px}footer{top:auto;bottom:5px;width:auto}#hint{font-size:11px;padding:0 8px}button{padding:3px 8px}strong{font-size:13px}}
+#dispatch{position:absolute;left:50%;transform:translateX(-50%);background:#bd3c39;border:2px solid white;box-shadow:0 4px #803229;color:white;white-space:nowrap;font-size:14px}
 </style>
 <canvas id="scene"></canvas>
-<header><strong><i>✚</i> مستشفى الديرة</strong><button id="map"></button><span id="money"></span><span id="goal"></span><div><button id="pause" aria-label="إيقاف أو متابعة">II</button> <button id="speed">1×</button></div></header>
-<div id="hint"></div>
-<footer><span id="queue"></span><button id="action"></button><button id="help">المساعدة</button></footer>
-<dialog id="panel"></dialog>
+<header><strong><svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="14" fill="#00b59f"/><path d="M19 9h10v10h10v10H29v10H19V29H9V19h10z" fill="white"/><path d="M4 25h13l4-6 5 12 4-6h14" fill="none" stroke="#0c4554" stroke-width="3"/></svg>مستشفى الإعدام</strong><button id="map"></button><span id="money"></span><span id="goal"></span><span id="clock"></span><div><button id="pause" aria-label="إيقاف أو متابعة">II</button> <button id="speed">1×</button></div></header>
+<div id="hint"></div><footer><span id="queue"></span><button id="action"></button><button id="boost"></button><button id="sound" aria-label="الصوت">صوت</button><button id="help">؟</button></footer>
+<button id="dispatch" hidden></button><dialog id="panel"></dialog>
 <script>
 const $=id=>document.getElementById(id),c=$('scene'),g=c.getContext('2d'),panel=$('panel')
-const names=['الطب العام','الصيدلية','الأشعة','الأسنان'],colors=['#22b9a7','#9680e7','#419ada','#f08163'],stages=['الفريج','السوق','الساحل','المدينة','العاصمة'],targets=[3,5,7,10,15],spots=[[0,0],[0,8],[8,0],[8,8]],doors=[[4.7,3],[3,7.3],[7.3,3],[7.3,9]]
+const names=['الطب العام','الصيدلية','الأشعة','الأسنان'],colors=['#22b9a7','#9680e7','#419ada','#f08163'],stages=['شرق','السالمية','حولي','الشويخ','الجهراء','الفحيحيل','مدينة الكويت'],targets=[6,9,12,15,18,22,26],spots=[[0,0],[0,8],[8,0],[8,8]],doors=[[4.7,3],[3,7.3],[7.3,3],[7.3,9]]
 let level=0,unlocked=0,rooms,cash,done,people,spawn,serial,paused=false,speed=1,won=false,time=0,scale,ox,oy
-try{unlocked=Math.min(5,+localStorage.deeraWins||0)}catch{}
-function start(n){level=n;rooms=[0,0,0,0];cash=300*required()+100;done=serial=0;people=[];spawn=0;paused=won=false;speed=1;panel.close();ui()}
+let call=0,responded=0,playing=false,assist=0,cool=0,stars=[],audio,sound=false,bonus=0,notice='',limit,anim=0
+try{stars=JSON.parse(localStorage.kwtScores||'[]');unlocked=Math.min(7,Math.max(stars.length,+localStorage.deeraWins||0))}catch{}
+function chime(f){if(!sound)return;let o=audio.createOscillator(),a=audio.createGain();o.connect(a);a.connect(audio.destination);o.frequency.value=f;a.gain.setValueAtTime(.08,audio.currentTime);a.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.35);o.start();o.stop(audio.currentTime+.4)}
+$('sound').onclick=()=>{audio??=new AudioContext();sound=!sound;$('sound').textContent=sound?'كتم':'صوت';chime(620)}
+function start(n){level=n;rooms=[2,0,0,0];cash=200+300*(required()-1);call=responded=done=serial=time=assist=cool=bonus=0;people=[];spawn=0;paused=won=playing=false;speed=1;limit=[33,38,43,49,57,76,88][n];panel.close();ui()}
 function required(){return Math.min(4,level+1)}
 function next(){return rooms.findIndex((v,i)=>i<required()&&v<2)}
+$('dispatch').onclick=()=>{
+if(call<=0||paused||won||panel.open)return
+call=0;responded++;cash+=75;assist=Math.max(assist,3);bonus=1.8;notice='وصل الإسعاف! +75 د.ك ومساندة 3 ثوانٍ';chime(960);ui()}
+function timer(){
+$('dispatch').hidden=call<=0||paused||won
+if(call>0)$('dispatch').textContent='✚ استقبل الإسعاف · '+Math.ceil(call)+' ث'
+
+$('clock').textContent='★ '+Math.ceil(Math.max(0,limit-time))+' ث'
+$('boost').textContent=assist>0?'مساندة '+Math.ceil(assist)+' ث':cool>0?'انتظر '+Math.ceil(cool)+' ث':'⚡ مساندة'
+$('boost').disabled=!playing||paused||cool>0}
 function ui(){
-let k=next(),price=k<0?100:rooms[k]?100:200
-$('map').textContent='مرحلة '+(level+1)+' ▾'
+let k=next()
+$('map').textContent=(level+1)+' · '+stages[level]+' ▾'
 $('money').textContent=cash+' د.ك'
 $('goal').innerHTML='العلاج '+done+' من '+targets[level]+'<progress max="'+targets[level]+'" value="'+done+'"></progress>'
-$('queue').textContent='داخل المستشفى '+people.filter(p=>!p.out).length
+$('queue').textContent='المرضى '+people.filter(p=>!p.out).length
 $('pause').textContent=paused?'▶':'II';$('speed').textContent=speed+'×'
-$('hint').textContent=paused?'اللعبة متوقفة مؤقتًا':k<0?'الطاقم يعالج المرضى تلقائيًا':(rooms[k]?'وظّف مختصًا في ':'ابنِ قسم ')+names[k]
-$('action').textContent=k<0?'تطوير الأقسام · 100':(rooms[k]?'توظيف':'＋ بناء')+' · '+price+' د.ك'
-$('action').disabled=paused||cash<price||(k<0&&rooms.every((v,i)=>i>=required()||v>=4))
-if(k<0&&$('action').disabled&&!paused&&cash>=100)$('action').textContent='اكتمل التطوير'
-}
+$('hint').textContent=paused?'اللعبة متوقفة مؤقتًا':!playing?'عالج '+targets[level]+' مرضى في '+stages[level]+' واجمع النجوم':k>=0?(rooms[k]?'وظّف مختصًا في ':'ابنِ قسم ')+names[k]:bonus>0?notice:people.length>=5?'زحمة! طوّر الطب العام أو اطلب المساندة':'طوّر العيادات لتسريع العلاج'
+$('action').textContent=!playing?'ابدأ المناوبة':k<0?'تطوير الأقسام':(rooms[k]?'توظيف':'＋ بناء')+' · '+(rooms[k]?100:200)+' د.ك'
+$('action').disabled=paused;timer()}
 function show(title,body){panel.innerHTML='<h2>'+title+'</h2>'+body+'<p><button onclick="panel.close()">رجوع</button></p>';panel.showModal()}
-$('help').onclick=()=>show('شلون تلعب؟','اضغط زر البناء ثم وظّف المختص. المرضى يمرّون على الطب العام، وبعدها يروحون للقسم المطلوب. كل علاج كامل يربحك 120 د.ك. طوّر الأقسام لتسريع العلاج.<p>زر × يغيّر السرعة. الفوز يفتح المرحلة التالية ويحفظها في هذا المتصفح.</p>')
-$('map').onclick=()=>show('مراحل الديرة',stages.map((s,i)=>'<button '+(i>unlocked?'disabled':'')+' onclick="start('+i+')">'+(i+1)+' · '+s+(i<unlocked?' ✓':'')+'<small>علاج '+targets[i]+' مرضى</small></button>').join('')+'<small>اختيار مرحلة يبدأها من جديد</small>')
+$('help').onclick=()=>show('دليل المناوبة','كل مريض يزور الطب العام ثم يتوجه للقسم المطلوب تلقائيًا. ابنِ الأقسام ووظّف المختصين بالزر الذهبي.<p>تكسب 120 د.ك لكل مريض. اضغط على العيادة لتطويرها بـ 100 د.ك. المساندة تضاعف سرعة العلاج 6 ثوانٍ وتتجدد كل 20 ثانية.</p><small>اضغط نداء الإسعاف الأحمر خلال 6 ثوانٍ لتحصل على 75 د.ك ومساندة 3 ثوانٍ.<br>ثلاث نجوم قبل انتهاء العداد، نجمتان خلال 15 ثانية إضافية، ونجمة عند الإكمال. تتوقف الساعة عند فتح القوائم.</small>')
+$('map').onclick=()=>show('مناطق الكويت',stages.map((s,i)=>'<button '+(i>unlocked?'disabled':'')+' onclick="start('+i+')">'+(i+1)+' · '+s+'<small>'+('★'.repeat(stars[i]||0)||targets[i]+' مرضى')+'</small></button>').join('')+'<small>اختيار منطقة يبدأ المناوبة من جديد</small>')
 $('pause').onclick=()=>{paused=!paused;ui()}
 $('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;ui()}
-function buy(i){if((next()>=0&&i!==next())||paused||i<0||i>=required()||rooms[i]>=4)return
+$('boost').onclick=()=>{assist=6;cool=20;chime(880);ui()}
+function buy(i){
+if(!playing||(next()>=0&&i!==next())||paused||i<0||i>=required()||rooms[i]>=4)return
 let cost=rooms[i]?100:200
 if(cash<cost)return
-cash-=cost;rooms[i]++;ui()}
-$('action').onclick=()=>{let k=next();if(k>=0)buy(k);else show('تسريع العلاج',names.slice(0,required()).map((s,i)=>'<button '+(rooms[i]>=4?'disabled':'')+' onclick="buy('+i+');panel.close()">'+s+' · '+(rooms[i]-1)+'/3</button>').join(''))}
-function finish(){won=true;unlocked=Math.max(unlocked,level+1);try{localStorage.deeraWins=unlocked}catch{}
-show(level===4?'🏆 بطل الديرة':'★ نجحت في '+stages[level],'<p>عالجت '+done+' مرضى ورصيدك '+cash+' د.ك</p><button id="go" onclick="start('+((level+1)%5)+')">'+(level===4?'العب من البداية':'المرحلة التالية')+'</button>');panel.lastElementChild.remove()}
+cash-=cost;rooms[i]++;chime(550);ui()}
+function upgrades(selected=-1){show('تطوير الأقسام','<small>كل ترقية تسرّع العلاج · 100 د.ك</small>'+names.slice(0,required()).map((s,i)=>'<button '+(i===selected?'style="background:#008976" ':'')+(rooms[i]>=4||cash<100?'disabled':'')+' onclick="buy('+i+');panel.close()">'+s+' · '+(rooms[i]-1)+'/3<small>بالانتظار '+people.filter(p=>p.route[0]===i).length+'</small></button>').join(''))}
+$('action').onclick=()=>{if(!playing){playing=true;chime(440);ui();return}let k=next();if(k>=0)buy(k);else upgrades()}
+function finish(){won=true;timer();let score=time<=limit?3:time<=limit+15?2:1
+stars[level]=Math.max(stars[level]||0,score);unlocked=Math.max(unlocked,level+1);try{localStorage.kwtScores=JSON.stringify(stars)}catch{}
+chime(990);show(level===6?'بطل الكويت':'نجحت في '+stages[level],'<div id="stars">'+'★'.repeat(score)+'</div><p>عالجت '+done+' مرضى خلال '+Math.ceil(time)+' ثانية</p><small>نداءات الإسعاف المستلمة '+responded+'</small><button id="go" onclick="start('+((level+1)%7)+')">'+(level===6?'العب من البداية':'التالي · '+stages[level+1])+'</button><button onclick="start(level)">إعادة</button>');panel.lastElementChild.remove()}
 panel.oncancel=e=>{if(won)e.preventDefault()}
 function tick(dt){
-time+=dt;spawn-=dt
-if(rooms[0]>=2&&spawn<=0&&serial<targets[level]&&people.length<8){
-let id=serial++,route=[0];if(level)route.push(1+id%(required()-1));if(level===4&&id%3)route.push(1+(id+1)%3)
-people.push({id,x:13,y:6,route,work:0,via:true});spawn=3-level*.42;ui()}
+if(!playing)return
+call-=dt;time+=dt;spawn-=dt;assist-=dt;cool-=dt;bonus-=dt;if(bonus<=0&&bonus+dt>0)ui();timer()
+if(spawn<=0&&serial<targets[level]&&people.length<10){
+let id=serial++,route=[0];if(id%5===2){call=6;chime(360)}if(level)route.push(1+id%(required()-1));if(level>=4&&id%3)route.push(1+(id+1)%3)
+if(level>=5&&id%2)route.push(1+(id+2)%3)
+people.push({id,x:6,y:13,route,work:0,via:true});spawn=Math.max(.85,2.45-level*.29);ui()}
 for(let p of people){
 let k=p.route[0],line=people.filter(q=>q.route[0]===k),j=line.indexOf(p)
-let [x,y]=p.via?[6,6]:p.out?[14,6.7]:doors[k]
-if(!p.via&&!p.out){x+=(6-x)*j*.13;y+=(6-y)*j*.13}
+let [x,y]=p.via?[6,6]:p.out?[7,13]:doors[k]
+if(!p.via&&!p.out){x+=(6-x)*j*.14;y+=(6-y)*j*.14;if(j%2)y+=.45}
 let d=Math.hypot(x-p.x,y-p.y)
-if(d>.06){let f=Math.min(1,dt*3.4/d);p.x+=(x-p.x)*f;p.y+=(y-p.y)*f;continue}
+p.walk=d>.06
+if(p.walk){let f=Math.min(1,dt*3.1/d);p.x+=(x-p.x)*f;p.y+=(y-p.y)*f;continue}
 if(p.via){p.via=false;continue}
 if(p.out){p.gone=true;continue}
 if(j||rooms[k]<2)continue
-p.work+=dt*(rooms[k]-1)/3
+p.work+=dt*(rooms[k]-1)*(assist>0?2:1)/(4+level*.45)
 if(p.work>=1){p.work=0;p.route.shift();p.via=true
-if(!p.route.length){p.out=true;cash+=120;done++;ui();if(done>=targets[level]){finish();return}}}}
+if(!p.route.length){p.out=true;cash+=120;done++;bonus=1.2;notice='تم العلاج  +120 د.ك';chime(740);ui();if(done>=targets[level]){finish();return}}}}
 people=people.filter(p=>!p.gone)}
 function pos(x,y,z=0){return [(x-y)*36,18*(x+y)-z]}
 function poly(col,...pts){g.fillStyle=col;g.beginPath();pts.forEach(p=>g.lineTo(...p));g.closePath();g.fill()}
@@ -74,19 +101,86 @@ function tree(x,y,s){
 g.save();g.translate(...pos(x,y));g.scale(s,s)
 oval(8,1,36,14,'#386f5740');rect(-6,-44,12,44,'#92603e')
 oval(0,-50,31,36,'#267d60');oval(-5,-57,28,30,'#40aa68');oval(-10,-65,19,19,'#7bd460');oval(-14,-72,8,5,'#abe776');g.restore()}
-function person(x,y,id,doc=false,work=0){
-g.save();g.translate(...pos(x,y));oval(1,0,13,5,'#17365542')
-let skin=['#ffc294','#be7650','#efab78'][id%3],hair=['#56322d','#312c3f','#904829'][id%3]
-for(let a of [-7,1])rect(a,-13,6,14,'#264162',3)
-rect(-10,-28,20,21,doc?'white':['#fb6060','#f6ad25','#8056c4','#2b92cb'][id%4],6)
-rect(-9,-43,19,19,skin,8);oval(0,-42,11,7,hair);rect(-10,-42,5,12,hair,3)
-for(let a of [-2,6])oval(a,-34,1.45,2,'#292638')
-if(doc)label('✚',2,-12,12,'#039788')
-if(work){rect(-17,-60,34,7,'#183a52',3);rect(-15,-58,30*work,3,'#80ffae')}
+function person(x,y,id,doc=false,work=0,walk=false){
+g.save();g.translate(...pos(x,y))
+let child=!doc&&id%3===2,woman=!doc&&id%3===1,skin=['#edab77','#bf774c','#ffbe89','#de965e'][id%4]
+let cloth=doc?'#fff':woman?'#1a233b':child?['#ff6262','#ffb62f','#7c62d5'][Math.floor(id/3)%3]:'#fffdf5'
+oval(2,0,17,5,'#17365542')
+if(child)g.scale(.78,.78)
+let step=walk?Math.sin(anim*14+id)*3:0
+for(let a of [-1,1])rect(a*5-4,-12,9,13+a*step,'#263047',3)
+g.translate(0,-Math.abs(step))
+poly(cloth,[-10,-37],[9,-37],[14,child||doc?-14:-4],[-14,child||doc?-14:-4])
+poly(woman?'#323959':'#47659730',[-10,-37],[-5,-35],[-2,child||doc?-14:-4],[-14,child||doc?-14:-4])
+for(let a of [-1,1]){rect(a*11-3,-34,7,16,cloth,4);oval(a*12,-17-a*step,3.5,4,skin)}
+if(woman)oval(0,-43,16,22,'#101b31')
+rect(-12,-58,25,25,skin,10)
+if(!woman&&!child&&!doc){
+poly('#e0e7ee',[-14,-55],[-17,-28],[-10,-30],[-8,-55])
+rect(-15,-64,30,14,id%2?'#fff':'#fff8ec',7)
+rect(-16,-60,32,5,'#263044',3);rect(2,-31,1,14,'#9eabb9')
+}else{
+oval(0,-55,14,8,woman?'#101b31':'#392941');oval(-10,-50,5,8,woman?'#101b31':'#392941')
+if(child){oval(-2,-60,13,8,'#188ab0');rect(-4,-59,23,5,'#0e647e',3)}
+if(doc)label('✚',3,-19,13,'#07ac97')}
+for(let a of [-3,7]){oval(a,-45,1.8,2.6,'#231e34');oval(a+.4,-46,.6,.7,'white')}
+rect(1,-39,5,1.6,'#793738',1)
+if(work){rect(-18,-77,36,8,'#183a52',4);rect(-16,-75,32*work,4,'#80ffae',2)}
 g.restore()}
+function palm(x,y,s){
+g.save();g.translate(x,y);g.scale(s,s);oval(10,2,39,9,'#67402c29')
+for(let i=0;i<13;i++)rect(-8+i*.35,-i*7-9,16-i*.5,10,i%2?'#97513a':'#bc7547',3)
+g.translate(2,-88)
+for(let j=0;j<9;j++){g.save();g.rotate(j*.72);g.scale(1,j%2?.8:1)
+let a=j%2?'#188873':'#086761';poly(a,[0,0],[21,-14],[44,-10],[62,6],[36,-1],[32,-6],[33,0],[15,-4])
+poly(j%2?'#71bf5a':'#3fba74',[0,0],[21,-17],[39,-14],[62,6],[36,-6],[20,-9]);g.restore()}
+for(let i=-1;i<=1;i++)oval(i*7,7,5,7,'#e79a35');g.restore()}
+function flag(x,y,s){g.save();g.translate(x,y);g.scale(s,s);rect(-2,-99,4,99,'#384e59');oval(0,-100,4,4,'#ffc047')
+for(let i=0;i<3;i++)rect(0,-96+i*10,56,10,['#00855d','#fff','#e73b49'][i])
+poly('#17222c',[0,-96],[15,-86],[15,-76],[0,-66]);g.restore()}
+function gradient(y,h,...colors){let a=g.createLinearGradient(0,y,0,y+h);colors.forEach((s,i)=>a.addColorStop(i/(colors.length-1),s));return a}
+function coast(){
+let w=innerWidth,h=innerHeight,r=c.width/w,H=h*.33,s=Math.min(h/740,w/1050)
+g.save();g.setTransform(r,0,0,r,0,0)
+rect(0,0,w,H+2,gradient(0,H,'#59c8e8','#b0eaf1','#ffedbd'))
+oval(w*.24,H*.6,37*s,37*s,'#fff8cc')
+for(let i=0;i<9;i++){let u=(i*317+anim*3)%(w+180)-90,v=H*(.39+i%4*.115);oval(u,v,64*s,6*s,'#ffffff82');oval(u-12*s,v-5*s,23*s,9*s,'#ffffff88')}
+g.translate(0,H);g.scale(s,s)
+for(let i=0;i<w/s;i+=21){
+let b=19+(i*91%61);rect(i,-b,22,b,'#81b5bd');rect(i,-b,6,b,'#9ac8ca')
+for(let j=8;j<b;j+=9)rect(i+8,-j,9,3,'#b4dad8')}
+let x=w/s-110
+g.save();g.translate(x,0)
+for(let [u,b,v] of [[-58,165,19],[46,151,0],[0,187,25]]){
+poly('#fbf4dc',[u-11,0],[u,-b],[u+11,0]);poly('#90aeb9',[u,0],[u,-b],[u+11,0])
+if(v)for(let z of u?[-91]:[-86,-127]){
+let R=z===-157?13:v
+oval(u,z,R,R,gradient(z-R,2*R,'#7be5db','#1694a8','#194769'));rect(u-R,z-3,R*2,6,'#ecf8de');oval(u-R*.36,z-R*.48,R*.26,R*.14,'#b7ffff')
+for(let l=-2;l<=2;l++)rect(u+l*R*.32,z-3,1,6,'#27506a')}}
+g.restore()
+poly('#327797',[46,0],[51,-135],[97,-172],[84,-112],[98,0]);poly('#69a9bd',[51,-135],[97,-172],[69,-109],[66,0])
+for(let j=0;j<15;j++)rect(49,-8*j,34,2,'#97d1d8')
+rect(153,-172,4,172,'#50788f');poly('#e8dfc8',[143,0],[154,-170],[165,0]);rect(137,-116,36,18,'#467f99',7);rect(133,-113,44,4,'#fff8dd')
+rect(0,0,w/s,h/s,gradient(0,h*.24/s,'#258db2','#39c5cd','#86ead8'))
+for(let j=0;j<160;j++)rect((j*239+anim*7)%(w/s),4+j*j%149,12+j%33,2,'#dbffff66',1)
+let u=210+Math.sin(anim*.2)*40
+poly('#8a4637',[u-51,46],[u+36,48],[u+54,37],[u+28,58],[u-33,58]);rect(u,0,3,49,'#865538')
+poly('#fff6da',[u-2,-9],[u-2,39],[u-43,35]);poly('#ffe1a3',[u+5,6],[u+33,41],[u+5,39])
+g.restore()
+}
 function room(i){
 let [x,y]=spots[i],v=rooms[i],a=colors[i],active=i===next()
 if(!v){
+if(i>=required()){
+for(let t of [0,1]){let w=t?4:.14,h=t?.14:4
+box(x,y,w,h,0,33,'white','#b4d6de','#91bacc');box(x,y,w,h,33,6,'#fff',a,a)}
+box(x+.35,y+.35,3.3,3.3,0,2,['','#ccedde','#d3ebf9','#ffe8bb'][i])
+if(i===2){for(let j=0;j<3;j++){box(x+.6+j,y+.5,.92,.8,2,23,'#fff6de','#45a3bc');box(x+.6+j,y+1.3,.92,.12,22,22,'#88ddea','#4691ba')}
+person(x+1.6,y+2,1);person(x+2.5,y+2.3,2)}
+if(i===1){tree(x+1,y+1,.75);box(x+1.6,y+1,1.7,.7,2,14,'#ffbd76','#b67440');person(x+2.4,y+1.9,0);person(x+1.6,y+2.5,4)}
+if(i===3){for(let j=0;j<5;j++)box(x+.6+j%3*.55,y+.7+Math.floor(j/3)*.55,.5,.5,2,15+j*2,'#fff4a2',colors[j%4],colors[(j+1)%4])
+person(x+1.6,y+2.6,5);person(x+2.6,y+1.9,8);oval(20,351,11,11,'#f16853')}
+let [u,b]=pos(x+2,y+2);rect(u-59,b+24,118,27,'#244659',12);label(['','الحديقة','الانتظار','ركن الأطفال'][i],u,b+43,15,'white');return}
 let [u,b]=pos(x+2,y+2)
 g.setLineDash([8,6]);g.lineWidth=3;g.strokeStyle=active?'#009985':'#8daeb6'
 poly(active?'#a1eee2':'#bbced861',pos(x+.2,y+.2),pos(x+3.8,y+.2),pos(x+3.8,y+3.8),pos(x+.2,y+3.8));g.stroke();g.setLineDash([])
@@ -97,27 +191,36 @@ for(let t of [0,1]){
 let w=t?4:.17,h=t?.17:4
 box(x,y,w,h,2,62,'#fff','#d8edf3','#bfdae8');box(x,y,w,h,42,9,a,a,a);box(x,y,w,h,64,4,'white',a,a)}
 for(let j=0;j<3;j++)box(x+.45+j,y+.35,.95,.55,2,27,'white',a,'#56798e')
-if(i===1)for(let j=0;j<6;j++)box(x+.6+j*.45,y+.5,.24,.25,29,10,j%2?'orange':'white',j%2?'#ff8160':'#58bead')
+if(i===2){box(x+.6,y+1.2,1,1.7,2,50,"white","#365c79");let [u,b]=pos(x+1.1,y+2.9,27);oval(u,b,19,22,"#132d48");oval(u,b,13,15,"#70d5ed")}else if(i===1)for(let j=0;j<6;j++)box(x+.6+j*.45,y+.5,.24,.25,29,10,j%2?'orange':'white',j%2?'#ff8160':'#58bead')
 else{box(x+.6,y+1.5,1,2,2,19,'white');box(x+.6,y+2,1,1.45,21,4,a,a);box(x+.69,y+1.55,.8,.4,21,6,'#fff')}
 if(v>=2)person(x+2.4,y+1.65,i,true)
 box(x+2,y+2.6,1.6,.8,2,24,'#ffda96','#bc865c','#986742')
 box(x+2.2,y+2.8,.65,.12,26,18,'#385978','#24465f')
 let [u,b]=pos(x+2,y+2,108);rect(u-59,b-20,118,32,'#193b56',12);label(names[i],u,b+2,16,'white')
+if(v>=2){for(let j=0;j<v-1;j++)oval(u+(j-(v-2)/2)*11,b+14,4,4,'#ffbb22')}
 if(v===1)label('＋',u,b+40,29,'#138d73')}
-function resize(){let w=innerWidth,h=innerHeight,r=Math.min(2,devicePixelRatio);c.width=w*r;c.height=h*r
-$('hint').style.top=($('map').parentElement.getBoundingClientRect().bottom+10)+'px';let top=$('hint').getBoundingClientRect().bottom+4,bottom=document.querySelector('footer').getBoundingClientRect().top-6
-scale=Math.min((w-8)/888,(bottom-top)/545);ox=w/2;oy=(top+bottom)/2-181*scale
+function resize(){
+let w=innerWidth,h=innerHeight,r=Math.min(2,devicePixelRatio)
+c.width=w*r;c.height=h*r
+$('hint').style.top=($('map').parentElement.getBoundingClientRect().bottom+9)+'px'
+let top=Math.max(h*.255,$('hint').getBoundingClientRect().bottom+4),bottom=document.querySelector('footer').getBoundingClientRect().top-4
+$('dispatch').style.bottom=(h-bottom+5)+'px'
+scale=Math.max(.2,Math.min((w-6)/890,(bottom-top)/552));ox=w/2;oy=(top+bottom)/2-187*scale
 g.setTransform(scale*r,0,0,scale*r,ox*r,oy*r)}
-new ResizeObserver(resize).observe(document.querySelector('header'));window.onresize=resize
-c.onclick=e=>{let u=(e.clientX-ox)/scale,b=(e.clientY-oy)/scale
-spots.forEach(([x,y],i)=>{let [a,d]=pos(x+2,y+2);if(Math.abs(u-a)/140+Math.abs(b-d)/74<1&&i===next())buy(i)})}
+let ro=new ResizeObserver(resize);ro.observe(document.querySelector('header'));ro.observe(document.querySelector('footer'));window.onresize=resize
+c.onclick=e=>{if(!playing||paused||won)return
+let u=(e.clientX-ox)/scale,b=(e.clientY-oy)/scale
+spots.forEach(([x,y],i)=>{let [a,d]=pos(x+2,y+2);if(Math.abs(u-a)/140+Math.abs(b-d)/74<1){if(i===next())buy(i);else if(rooms[i]>=2&&next()<0)upgrades(i)}})}
 function draw(){
-g.fillStyle='#92d595';g.fillRect(-5000,-5000,10000,10000)
-for(let n=0;n<900;n++){let x=n*193%2000-1000,y=n*n*73%1501-500;oval(x,y,5,2,n%2?'#81cb88':'#afe49b')}
-box(12,-35,3,80,-22,1,'#ecddb8');box(15,-35,6,80,-22,1,'#637b8a')
-for(let j=-30;j<40;j+=2)box(18,j,.08,1,-21,1,'#fff5ce')
-for(let j=0;j<7;j++)box(15.2+j*.8,5,.4,2,-21,1,'#f4f1df')
-for(let j=-4;j<15;j+=2){tree(-2,j,1+j%3*.16);tree(j,-2,.92+j%3*.14)}
+coast()
+poly('#ffdfac',[-3000,620],[0,-34],[3000,620],[3000,4000],[-3000,4000])
+for(let j=-9;j<=9;j++){let u=j*115,b=Math.abs(u)*.214-34;rect(u,b-39,4,41,'#526778');poly('#fff7de',[u,b-36],[u+115,Math.abs(u+115)*.214-70],[u+115,Math.abs(u+115)*.214-65],[u,b-31])}
+for(let m of [-1,1])for(let j=0;j<6;j++)palm(m*(335+j*166),93+j*40,.88+j*.07)
+flag(190,86,1.22)
+box(-1,-1,14,14,-27,6,'#ebba82')
+box(14,-80,5,160,-21,1,'#42586b')
+for(let j=-45;j<50;j+=2)box(16.5,j,.1,1,-21,1,'#fff6c8')
+for(let j=0;j<7;j++)box(14.2+j*.7,5,.4,2,-21,1,'#f4f1df')
 box(0,0,12,12,-21,20,'#a3c5cb','#789fab','#567586')
 for(let i=0;i<12;i++)for(let j=0;j<12;j++)box(i,j,.98,.98,-1,1,(i+j)%2?'#ecf6f6':'#dcedef')
 room(0);room(1);room(2)
@@ -125,11 +228,22 @@ for(let j of [1,9])for(let i=0;i<3;i++){box(5+i*.77,j,.7,.76,0,12,'#3b93cf');box
 for(let x of [1,10]){box(x,5,.7,.7,0,16,'#754e34','#d47c50');tree(x+.35,5.35,.53)}
 person(9,6,1,true);box(9.4,5,1,2.4,0,29,'#ffe5ac','#22b9a7','#198e84')
 box(9.7,5.4,.15,.8,29,18,'#24465f');label('✚',148,286,21,'white')
-for(let p of [...people].sort((a,b)=>a.x+a.y-b.x-b.y))person(p.x,p.y,p.id,false,p.work)
+if(!playing){person(5.8,5.1,0);person(6.6,7,1);person(6.3,7.5,2)}
+for(let p of [...people].sort((a,b)=>a.x+a.y-b.x-b.y))person(p.x,p.y,p.id,false,p.work,p.walk)
 room(3)
-for(let j=0;j<3;j++){tree(10+j,14,1);tree(14,j,1)}
+for(let m of [-1,1]){palm(m*467,355,1.35);palm(m*545,425,1.1)}
+flag(-294,366,1.05)
+let y=2+Math.sin(anim*.28)*1.3
+for(let j of [.5,3]){let [u,b]=pos(17.6,y+j,-19);oval(u,b,12,15,'#193449');oval(u,b,6,8,'#bbc8d5')}
+box(15.5,y,2,3.7,-10,17,'#fff','#aed3de','#d7e1e9')
+
+box(15.5,y,2,3.7,7,8,'#ed564a','#bb3935','#ed564a')
+box(15.5,y,2,3.7,15,12,'#fff','#c8dfea','#fff')
+box(15.5,y,2,2.6,27,26,'white','#b3d4e5','#fff')
+box(15.55,y+2.65,1.9,.7,27,19,'#507e95','#28465b','#355972')
+box(16,y+1.9,1,.3,53,7,'#f66','#f23',Math.sin(anim*9)>0?'#fff':'#2dbdfa')
+label('✚',...pos(17.5,y+1,23),25,'#ee4b46')
 }
-let last=0
-function frame(t){let dt=Math.min(.08,(t-last)/1000);last=t;if(!paused&&!won&&!panel.open)tick(dt*speed);draw();requestAnimationFrame(frame)}
-start(Math.min(4,unlocked));resize();requestAnimationFrame(frame)
+function frame(t){let dt=Math.min(.08,(t-last)/1000);last=t;if(!paused&&!won&&!panel.open){anim+=dt;tick(dt*speed)}draw();requestAnimationFrame(frame)}
+let last=0;start(Math.min(6,unlocked));resize();requestAnimationFrame(frame)
 </script></html>
