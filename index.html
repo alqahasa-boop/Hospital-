@@ -1,0 +1,135 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مستشفى الديرة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#93d697;color:#173655;font:bold 17px Tahoma,"Noto Sans Arabic",sans-serif}canvas{position:absolute;width:100%;height:100%;inset:0}button,header,footer,#hint,dialog{border:3px solid #193b56;border-radius:18px;box-shadow:0 4px #193b56}button{background:white;color:inherit;font:inherit;cursor:pointer;padding:6px 15px;touch-action:manipulation}button:hover{filter:brightness(1.06)}button:active{transform:translateY(3px);box-shadow:none}header,footer,#hint{position:absolute;background:#fffcf0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:10px 16px;white-space:nowrap}header{top:14px;width:min(96%,920px);justify-content:space-between}strong{font-size:22px}i{font-style:normal;background:#11af9e;color:white;padding:0 8px;border-radius:10px}#money{color:#16754e}#hint{top:104px;background:#193b56;color:white;box-shadow:none;font-size:15px;padding:6px 18px}footer{bottom:18px}#action,#go{background:#ffd450}#map{background:#b5f1e6}dialog{color:inherit;text-align:center;background:ivory;width:min(92%,400px)}dialog::backdrop{background:#112b4e88}dialog button{margin:6px}button:disabled{opacity:.45;cursor:default}small{display:block;color:#486583}progress{display:block;width:120px;height:10px;accent-color:#0ca38b}h2{margin:8px}#action{min-width:170px}
+@media(max-width:720px){header,footer{gap:6px;padding:7px;font-size:13px}strong{font-size:15px}button{padding:6px 9px}header{flex-wrap:wrap;top:7px}#hint{font-size:13px;top:98px}footer{width:96%;justify-content:space-around;flex-wrap:wrap}#action{min-width:140px}progress{width:80px}}
+@media(max-height:550px){header{top:2px;font-size:12px;padding:2px}#hint{top:54px;font-size:12px;padding:1px 9px}footer{bottom:6px;padding:2px;font-size:12px}strong{font-size:14px}}
+</style>
+<canvas id="scene"></canvas>
+<header><strong><i>✚</i> مستشفى الديرة</strong><button id="map"></button><span id="money"></span><span id="goal"></span><div><button id="pause" aria-label="إيقاف أو متابعة">II</button> <button id="speed">1×</button></div></header>
+<div id="hint"></div>
+<footer><span id="queue"></span><button id="action"></button><button id="help">المساعدة</button></footer>
+<dialog id="panel"></dialog>
+<script>
+const $=id=>document.getElementById(id),c=$('scene'),g=c.getContext('2d'),panel=$('panel')
+const names=['الطب العام','الصيدلية','الأشعة','الأسنان'],colors=['#22b9a7','#9680e7','#419ada','#f08163'],stages=['الفريج','السوق','الساحل','المدينة','العاصمة'],targets=[3,5,7,10,15],spots=[[0,0],[0,8],[8,0],[8,8]],doors=[[4.7,3],[3,7.3],[7.3,3],[7.3,9]]
+let level=0,unlocked=0,rooms,cash,done,people,spawn,serial,paused=false,speed=1,won=false,time=0,scale,ox,oy
+try{unlocked=Math.min(5,+localStorage.deeraWins||0)}catch{}
+function start(n){level=n;rooms=[0,0,0,0];cash=300*required()+100;done=serial=0;people=[];spawn=0;paused=won=false;speed=1;panel.close();ui()}
+function required(){return Math.min(4,level+1)}
+function next(){return rooms.findIndex((v,i)=>i<required()&&v<2)}
+function ui(){
+let k=next(),price=k<0?100:rooms[k]?100:200
+$('map').textContent='مرحلة '+(level+1)+' ▾'
+$('money').textContent=cash+' د.ك'
+$('goal').innerHTML='العلاج '+done+' من '+targets[level]+'<progress max="'+targets[level]+'" value="'+done+'"></progress>'
+$('queue').textContent='داخل المستشفى '+people.filter(p=>!p.out).length
+$('pause').textContent=paused?'▶':'II';$('speed').textContent=speed+'×'
+$('hint').textContent=paused?'اللعبة متوقفة مؤقتًا':k<0?'الطاقم يعالج المرضى تلقائيًا':(rooms[k]?'وظّف مختصًا في ':'ابنِ قسم ')+names[k]
+$('action').textContent=k<0?'تطوير الأقسام · 100':(rooms[k]?'توظيف':'＋ بناء')+' · '+price+' د.ك'
+$('action').disabled=paused||cash<price||(k<0&&rooms.every((v,i)=>i>=required()||v>=4))
+if(k<0&&$('action').disabled&&!paused&&cash>=100)$('action').textContent='اكتمل التطوير'
+}
+function show(title,body){panel.innerHTML='<h2>'+title+'</h2>'+body+'<p><button onclick="panel.close()">رجوع</button></p>';panel.showModal()}
+$('help').onclick=()=>show('شلون تلعب؟','اضغط زر البناء ثم وظّف المختص. المرضى يمرّون على الطب العام، وبعدها يروحون للقسم المطلوب. كل علاج كامل يربحك 120 د.ك. طوّر الأقسام لتسريع العلاج.<p>زر × يغيّر السرعة. الفوز يفتح المرحلة التالية ويحفظها في هذا المتصفح.</p>')
+$('map').onclick=()=>show('مراحل الديرة',stages.map((s,i)=>'<button '+(i>unlocked?'disabled':'')+' onclick="start('+i+')">'+(i+1)+' · '+s+(i<unlocked?' ✓':'')+'<small>علاج '+targets[i]+' مرضى</small></button>').join('')+'<small>اختيار مرحلة يبدأها من جديد</small>')
+$('pause').onclick=()=>{paused=!paused;ui()}
+$('speed').onclick=()=>{speed=speed===1?2:speed===2?4:1;ui()}
+function buy(i){if((next()>=0&&i!==next())||paused||i<0||i>=required()||rooms[i]>=4)return
+let cost=rooms[i]?100:200
+if(cash<cost)return
+cash-=cost;rooms[i]++;ui()}
+$('action').onclick=()=>{let k=next();if(k>=0)buy(k);else show('تسريع العلاج',names.slice(0,required()).map((s,i)=>'<button '+(rooms[i]>=4?'disabled':'')+' onclick="buy('+i+');panel.close()">'+s+' · '+(rooms[i]-1)+'/3</button>').join(''))}
+function finish(){won=true;unlocked=Math.max(unlocked,level+1);try{localStorage.deeraWins=unlocked}catch{}
+show(level===4?'🏆 بطل الديرة':'★ نجحت في '+stages[level],'<p>عالجت '+done+' مرضى ورصيدك '+cash+' د.ك</p><button id="go" onclick="start('+((level+1)%5)+')">'+(level===4?'العب من البداية':'المرحلة التالية')+'</button>');panel.lastElementChild.remove()}
+panel.oncancel=e=>{if(won)e.preventDefault()}
+function tick(dt){
+time+=dt;spawn-=dt
+if(rooms[0]>=2&&spawn<=0&&serial<targets[level]&&people.length<8){
+let id=serial++,route=[0];if(level)route.push(1+id%(required()-1));if(level===4&&id%3)route.push(1+(id+1)%3)
+people.push({id,x:13,y:6,route,work:0,via:true});spawn=3-level*.42;ui()}
+for(let p of people){
+let k=p.route[0],line=people.filter(q=>q.route[0]===k),j=line.indexOf(p)
+let [x,y]=p.via?[6,6]:p.out?[14,6.7]:doors[k]
+if(!p.via&&!p.out){x+=(6-x)*j*.13;y+=(6-y)*j*.13}
+let d=Math.hypot(x-p.x,y-p.y)
+if(d>.06){let f=Math.min(1,dt*3.4/d);p.x+=(x-p.x)*f;p.y+=(y-p.y)*f;continue}
+if(p.via){p.via=false;continue}
+if(p.out){p.gone=true;continue}
+if(j||rooms[k]<2)continue
+p.work+=dt*(rooms[k]-1)/3
+if(p.work>=1){p.work=0;p.route.shift();p.via=true
+if(!p.route.length){p.out=true;cash+=120;done++;ui();if(done>=targets[level]){finish();return}}}}
+people=people.filter(p=>!p.gone)}
+function pos(x,y,z=0){return [(x-y)*36,18*(x+y)-z]}
+function poly(col,...pts){g.fillStyle=col;g.beginPath();pts.forEach(p=>g.lineTo(...p));g.closePath();g.fill()}
+function oval(x,y,w,h,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()}
+function rect(x,y,w,h,col,r=0){g.fillStyle=col;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function label(s,x,y,size,col='#193b56'){g.fillStyle=col;g.font='bold '+size+'px Tahoma, sans-serif';g.textAlign='center';g.fillText(s,x,y)}
+function box(x,y,w,h,z,t,a,b='#a7bec8',d='#7895a9'){
+let p=(u,v,l)=>pos(x+u,y+v,z+l)
+poly(b,p(0,h,0),p(w,h,0),p(w,h,t),p(0,h,t))
+poly(d,p(w,h,0),p(w,0,0),p(w,0,t),p(w,h,t))
+poly(a,p(0,0,t),p(w,0,t),p(w,h,t),p(0,h,t))}
+function tree(x,y,s){
+g.save();g.translate(...pos(x,y));g.scale(s,s)
+oval(8,1,36,14,'#386f5740');rect(-6,-44,12,44,'#92603e')
+oval(0,-50,31,36,'#267d60');oval(-5,-57,28,30,'#40aa68');oval(-10,-65,19,19,'#7bd460');oval(-14,-72,8,5,'#abe776');g.restore()}
+function person(x,y,id,doc=false,work=0){
+g.save();g.translate(...pos(x,y));oval(1,0,13,5,'#17365542')
+let skin=['#ffc294','#be7650','#efab78'][id%3],hair=['#56322d','#312c3f','#904829'][id%3]
+for(let a of [-7,1])rect(a,-13,6,14,'#264162',3)
+rect(-10,-28,20,21,doc?'white':['#fb6060','#f6ad25','#8056c4','#2b92cb'][id%4],6)
+rect(-9,-43,19,19,skin,8);oval(0,-42,11,7,hair);rect(-10,-42,5,12,hair,3)
+for(let a of [-2,6])oval(a,-34,1.45,2,'#292638')
+if(doc)label('✚',2,-12,12,'#039788')
+if(work){rect(-17,-60,34,7,'#183a52',3);rect(-15,-58,30*work,3,'#80ffae')}
+g.restore()}
+function room(i){
+let [x,y]=spots[i],v=rooms[i],a=colors[i],active=i===next()
+if(!v){
+let [u,b]=pos(x+2,y+2)
+g.setLineDash([8,6]);g.lineWidth=3;g.strokeStyle=active?'#009985':'#8daeb6'
+poly(active?'#a1eee2':'#bbced861',pos(x+.2,y+.2),pos(x+3.8,y+.2),pos(x+3.8,y+3.8),pos(x+.2,y+3.8));g.stroke();g.setLineDash([])
+if(active){oval(u,b-15,24,24,'#087568');oval(u,b-19,24,24,'#17b99c');label('+',u,b-8,34,'white')}
+label(i>=required()?'مرحلة '+(i+1):names[i],u,b+(active?29:6),17,active?'#136258':'#607e91');return}
+box(x,y,4,4,0,2,'#fff7dd')
+for(let t of [0,1]){
+let w=t?4:.17,h=t?.17:4
+box(x,y,w,h,2,62,'#fff','#d8edf3','#bfdae8');box(x,y,w,h,42,9,a,a,a);box(x,y,w,h,64,4,'white',a,a)}
+for(let j=0;j<3;j++)box(x+.45+j,y+.35,.95,.55,2,27,'white',a,'#56798e')
+if(i===1)for(let j=0;j<6;j++)box(x+.6+j*.45,y+.5,.24,.25,29,10,j%2?'orange':'white',j%2?'#ff8160':'#58bead')
+else{box(x+.6,y+1.5,1,2,2,19,'white');box(x+.6,y+2,1,1.45,21,4,a,a);box(x+.69,y+1.55,.8,.4,21,6,'#fff')}
+if(v>=2)person(x+2.4,y+1.65,i,true)
+box(x+2,y+2.6,1.6,.8,2,24,'#ffda96','#bc865c','#986742')
+box(x+2.2,y+2.8,.65,.12,26,18,'#385978','#24465f')
+let [u,b]=pos(x+2,y+2,108);rect(u-59,b-20,118,32,'#193b56',12);label(names[i],u,b+2,16,'white')
+if(v===1)label('＋',u,b+40,29,'#138d73')}
+function resize(){let w=innerWidth,h=innerHeight,r=Math.min(2,devicePixelRatio);c.width=w*r;c.height=h*r
+$('hint').style.top=($('map').parentElement.getBoundingClientRect().bottom+10)+'px';let top=$('hint').getBoundingClientRect().bottom+4,bottom=document.querySelector('footer').getBoundingClientRect().top-6
+scale=Math.min((w-8)/888,(bottom-top)/545);ox=w/2;oy=(top+bottom)/2-181*scale
+g.setTransform(scale*r,0,0,scale*r,ox*r,oy*r)}
+new ResizeObserver(resize).observe(document.querySelector('header'));window.onresize=resize
+c.onclick=e=>{let u=(e.clientX-ox)/scale,b=(e.clientY-oy)/scale
+spots.forEach(([x,y],i)=>{let [a,d]=pos(x+2,y+2);if(Math.abs(u-a)/140+Math.abs(b-d)/74<1&&i===next())buy(i)})}
+function draw(){
+g.fillStyle='#92d595';g.fillRect(-5000,-5000,10000,10000)
+for(let n=0;n<900;n++){let x=n*193%2000-1000,y=n*n*73%1501-500;oval(x,y,5,2,n%2?'#81cb88':'#afe49b')}
+box(12,-35,3,80,-22,1,'#ecddb8');box(15,-35,6,80,-22,1,'#637b8a')
+for(let j=-30;j<40;j+=2)box(18,j,.08,1,-21,1,'#fff5ce')
+for(let j=0;j<7;j++)box(15.2+j*.8,5,.4,2,-21,1,'#f4f1df')
+for(let j=-4;j<15;j+=2){tree(-2,j,1+j%3*.16);tree(j,-2,.92+j%3*.14)}
+box(0,0,12,12,-21,20,'#a3c5cb','#789fab','#567586')
+for(let i=0;i<12;i++)for(let j=0;j<12;j++)box(i,j,.98,.98,-1,1,(i+j)%2?'#ecf6f6':'#dcedef')
+room(0);room(1);room(2)
+for(let j of [1,9])for(let i=0;i<3;i++){box(5+i*.77,j,.7,.76,0,12,'#3b93cf');box(5+i*.77,j,.7,.14,12,18,'#5ac6eb','#398db7')}
+for(let x of [1,10]){box(x,5,.7,.7,0,16,'#754e34','#d47c50');tree(x+.35,5.35,.53)}
+person(9,6,1,true);box(9.4,5,1,2.4,0,29,'#ffe5ac','#22b9a7','#198e84')
+box(9.7,5.4,.15,.8,29,18,'#24465f');label('✚',148,286,21,'white')
+for(let p of [...people].sort((a,b)=>a.x+a.y-b.x-b.y))person(p.x,p.y,p.id,false,p.work)
+room(3)
+for(let j=0;j<3;j++){tree(10+j,14,1);tree(14,j,1)}
+}
+let last=0
+function frame(t){let dt=Math.min(.08,(t-last)/1000);last=t;if(!paused&&!won&&!panel.open)tick(dt*speed);draw();requestAnimationFrame(frame)}
+start(Math.min(4,unlocked));resize();requestAnimationFrame(frame)
+</script></html>
